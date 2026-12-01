@@ -1,0 +1,18 @@
+{
+  "http://example.test/": [
+    301,
+    "https://example.test/"
+  ],
+  "http://www.example.test/": [
+    308,
+    "https://example.test/"
+  ],
+  "https://www.example.test/": [
+    301,
+    "https://example.test/"
+  ],
+  "https://example.test/": [
+    200,
+    null
+  ]
+}
