@@ -1,6 +1,6 @@
 # Agent Skills for Static Sites
 
-Four reusable Agent Skills for reviewing a static site before release. Each pairs a short agent playbook with a dependency-free Python helper and reproducible examples.
+Four reusable Agent Skills for reviewing a static site before release. Each skill includes a `SKILL.md` playbook, a runnable Python script with no third-party dependencies, and reproducible examples in this repository.
 
 | Skill | Use it to |
 | --- | --- |
@@ -22,6 +22,10 @@ python -m unittest discover -s tests -v
 ~~~
 
 The first command previews moves; the second prints XML; the third uses fictional responses. The short About fixture is expected to fail the 300-word check. See the individual skill pages for apply, audit, and live usage. The HTTPS live check is for sites you have permission to test. These tools do not deploy changes or guarantee search rankings.
+
+## Why the skills include scripts
+
+The playbook tells the agent when to run its script and how to interpret the output. The scripts handle repeatable work: planning clean URL changes, auditing or generating sitemaps, checking HTTPS redirects, and counting words in the main content. For example, the word-count script excludes the header, navigation, and footer, so the agent can report whether the page meets the 300-word editorial threshold without counting words itself. Running the same script on the same input gives consistent results for local checks and can save tokens by returning a focused result instead of requiring the agent to read the full HTML.
 
 ## Use with an agent
 
